@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript – základy na zkoušení</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f0f3fb;--grid:#dde3f2;--glow:rgba(58,77,224,.14);--sf:#fff;--tx:#141a33;--mu:#5a6380;--ln:#d3daeb;--ac:#3a4de0;--on:#fff;--ok:#12794f;--no:#c0480f;--ed:#f4f6ff;--cb:#111936;--hl:#fff0a0;--hlt:#3a3200;--sh:rgba(20,26,51,.3);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1020;--grid:#161d33;--glow:rgba(140,158,255,.13);--sf:#151b2f;--tx:#e8ecfa;--mu:#9aa4c4;--ln:#2a3352;--ac:#8c9eff;--on:#0a0f1f;--ok:#4cc38a;--no:#f0a35c;--ed:#0f1527;--cb:#070b18;--hl:#4a4012;--hlt:#fff0a8;--sh:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1020;--grid:#161d33;--glow:rgba(140,158,255,.13);--sf:#151b2f;--tx:#e8ecfa;--mu:#9aa4c4;--ln:#2a3352;--ac:#8c9eff;--on:#0a0f1f;--ok:#4cc38a;--no:#f0a35c;--ed:#0f1527;--cb:#070b18;--hl:#4a4012;--hlt:#fff0a8;--sh:rgba(0,0,0,.6);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(44rem 26rem at 8% -10%,var(--glow),transparent),radial-gradient(40rem 24rem at 100% 0%,var(--glow),transparent);background-attachment:fixed;color:var(--tx);font:500 16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 56px}
+.hero{margin-bottom:22px}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.badge{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:#f7df1e;color:#1a1a1a;font:800 1.25rem "JetBrains Mono",ui-monospace,monospace;box-shadow:0 8px 22px -8px rgba(247,223,30,.8)}
+h1{margin:0;font-size:2rem;line-height:1.1;font-weight:800;letter-spacing:-.025em}
+.sub{margin:0 0 16px;color:var(--mu)}
+.prog{display:flex;height:10px;border-radius:99px;background:var(--ln);overflow:hidden}
+.prog i{display:block;height:100%;width:0;transition:width .35s}
+#pg{background:var(--ok)}
+#pb{background:var(--no)}
+#stat{margin:8px 0 14px;font:600 .82rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+#list{display:flex;flex-direction:column;gap:18px}
+.card{background:color-mix(in srgb,var(--sf) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:20px;padding:22px 22px 24px;box-shadow:0 1px 2px var(--glow),0 18px 40px -22px var(--sh);transition:border-color .2s}
+.card.y{border-left-color:var(--ok)}
+.card.n{border-left-color:var(--no)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.num{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--ac);color:var(--on);font:600 .85rem "JetBrains Mono",ui-monospace,monospace}
+.stt{font:600 .8rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);letter-spacing:.04em}
+.card.y .stt{color:var(--ok)}
+.card.n .stt{color:var(--no)}
+h2{font-size:1.25rem;line-height:1.3;margin:0 0 14px;font-weight:700}
+textarea{display:block;width:100%;min-height:104px;margin:0 0 12px;padding:12px 14px;background:var(--ed);color:var(--tx);border:1.5px solid var(--ln);border-radius:14px;font:400 .9rem/1.55 "JetBrains Mono",ui-monospace,monospace;resize:vertical}
+textarea:read-only{opacity:.85}
+textarea:focus-visible{outline:3px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+.row{display:flex;gap:10px}
+.btn{min-height:46px;padding:0 18px;border-radius:14px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:700 1rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{flex:1;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#a855f7));border-color:transparent;color:var(--on);box-shadow:0 10px 22px -12px var(--ac)}
+.tools .btn{min-height:40px;font-size:.9rem;font-weight:600;padding:0 16px;border-radius:99px}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:700}
+.msg.bad{color:var(--no)}
+.chk{list-style:none;margin:4px 0 0;padding:0;font-size:.92rem}
+.chk .y{color:var(--ok)}
+.chk .n{color:var(--no)}
+.sol{margin-top:14px;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.code{margin:0 0 12px;padding:14px 16px;background:var(--cb);color:#e5eaff;border-radius:14px;overflow-x:auto;font:400 .88rem/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code.mini{margin:8px 0;padding:10px 12px;font-size:.82rem}
+.code i{font-style:normal}
+.kw{color:#ff8fb8}.sg{color:#9be59f}.nu{color:#ffcf70}.cm{color:#7f8bb8}
+.note{margin:0 0 12px;padding:12px 14px;background:var(--hl);color:var(--hlt);border-radius:12px}
+.alt{margin:0 0 12px}
+.alt summary{cursor:pointer;font-weight:700;color:var(--ac);padding:6px 0}
+.hint{margin:6px 0 0;font-size:.88rem;color:var(--mu)}
+.link{margin:-4px 0 12px;padding:8px 12px;border-radius:8px;background:var(--ed);border:1px dashed var(--ln);color:var(--mu);font-size:.9rem}
+.link b{color:var(--ac);font-family:"JetBrains Mono",ui-monospace,monospace}
+.again{width:100%}
+@media (prefers-reduced-motion:reduce){.sol{animation:none}.prog i,.card,.btn{transition:none}}
+#menu{padding-top:8px}
+.mode{display:grid;gap:14px;margin-top:18px}
+.mbtn{display:block;width:100%;text-align:left;min-height:0;padding:22px 24px;border-radius:20px;border-left:5px solid var(--ac);box-shadow:0 12px 28px -18px var(--sh)}
+#mTest{border-left-color:var(--no)}
+.mbtn b{display:block;font-size:1.3rem;margin-bottom:4px}
+.mbtn span{font-weight:500;color:var(--mu);font-size:.95rem;line-height:1.4}
+.hb{margin:10px 0 0;padding:12px 14px;background:var(--hl);color:var(--hlt);border-radius:12px}
+.aib{margin:12px 0 0}
+.ai-out{white-space:pre-wrap;margin:10px 0 0;padding:12px 14px;background:var(--ed);border:1px solid var(--ln);border-radius:14px;font-size:.95rem;line-height:1.6}
+.ai-ask{display:flex;gap:8px;margin-top:8px}
+.ai-ask input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1.5px solid var(--ln);border-radius:14px;background:var(--ed);color:var(--tx);font:500 .95rem "Bricolage Grotesque",system-ui,sans-serif}
+.pnl p{margin:0 0 16px}
+.pnl .btn{display:block;width:100%;margin-top:8px}
+.nxt{width:100%;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="menu">
+    <div class="title"><div class="badge" aria-hidden="true">JS</div><h1>JavaScript – základy</h1></div>
+    <p class="sub">Co chceš dělat?</p>
+    <div class="mode">
+      <button class="btn mbtn" id="mTest"><b>🎯 Testovat</b><span>Na každou otázku máš 3 pokusy a dokud ji nevyřešíš, nepustí tě to dál. Odpovědi se neukazují, nápověda přijde po druhé chybě. Když to nevyjde, začínáš znovu od první otázky.</span></button>
+      <button class="btn mbtn" id="mPrac"><b>📚 Procvičovat</b><span>Otázky děláš v libovolném pořadí a můžeš je přeskakovat. Po chybě uvidíš, kde je problém, a AI ti ho vysvětlí do detailu.</span></button>
+    </div>
+  </section>
+  <header class="hero" id="hero" hidden>
+    <div class="title"><div class="badge" aria-hidden="true">JS</div><h1>JavaScript – základy</h1></div>
+    <p class="sub" id="sub"></p>
+    <div class="prog"><i id="pg"></i><i id="pb"></i></div>
+    <div id="stat" aria-live="polite"></div>
+    <div class="tools">
+      <button class="btn" id="home">← Menu</button>
+      <button class="btn pr" id="shuffle">🔀 Zamíchat</button>
+      <button class="btn pr" id="order">Podle zadání</button>
+      <button class="btn pr" id="reset">Smazat pokrok</button>
+    </div>
+  </header>
+  <section id="list" aria-label="Otázky" hidden></section>
+</main>
+
+<script>
+const CARDS=[
+{q:`Vytvořte proměnnou, kterou nelze měnit.`,
+c:`const a = 10;`,
+n:`const = hodnotu nelze znovu přiřadit (a = 20 by vyhodilo chybu). Je to výchozí volba.`},
+{q:`Vytvořte proměnnou, kterou lze měnit.`,
+c:`let b = 10;
+b = 20;`,
+n:`let použij, když se hodnota bude měnit (počítadlo, výsledek v cyklu).`},
+{q:`Vytvořte globální proměnnou.`,
+c:`var c = "ahoj";`,
+n:`var je starý způsob. Mimo funkci se v prohlížeči stává vlastností window. Dnes raději const a let.`},
+{q:`Vytvořte funkci starým způsobem.`,
+c:`function f(x) {
+  return x;
+}`,
+n:`Klasická deklarace. Zavolat ji jde i před řádkem, kde je zapsaná (hoisting).`},
+{q:`Vytvořte arrow funkci.`,
+c:`const g = (x) => {
+  return x;
+};`,
+n:`Šipkový zápis. Když je v těle jen jeden výraz, jde to kratčeji: const g = (x) => x;`},
+{q:`Vytvořte funkci, která vrací součet dvou parametrů.`,
+c:`const s = (a, b) => a + b;`,
+n:`Bez složených závorek se výsledek vrací automaticky. Pozor, u textů se + spojuje: "3" + 4 dá "34".`},
+{q:`Vytvořte pole, které obsahuje 10 různých hodnot.`,
+c:`const p = [1, "a", true, false, null, undefined, { x: 1 }, [1, 2], 3.14, "z"];`,
+n:`Pole může mít různé typy najednou. null dáváš záměrně, undefined vzniká samo, když hodnota chybí.`},
+{q:`Vypište z pole třetí prvek.`,
+c:`console.log(p[2]);`,
+n:`Indexy začínají od 0, takže třetí prvek je p[2]. Tady vypíše true.`},
+{q:`Přepište v poli první prvek.`,
+c:`p[0] = 99;`,
+n:`Funguje i u const: měníš obsah pole, ne samotnou proměnnou.`},
+{q:`Projeďte pole pomocí funkce map() – vypište hodnoty do konzole.`,
+c:`p.map((x) => {
+  console.log(x);
+});`,
+n:`map() ve skutečnosti vytváří nové pole. Na pouhé vypsání se hodí spíš forEach(), ale zadání chce map().`},
+{q:`Po spuštění stránky zavolejte funkci.`,
+c:`function r() {
+  console.log("Start");
+}
+
+document.addEventListener("DOMContentLoaded", r);`,
+n:`Funkci předáváš bez závorek (r), jinak by se zavolala hned. DOMContentLoaded znamená, že je HTML načtené.`},
+{q:`Propojte element s id „greetings“ s JavaScriptem.`,
+c:`const e = document.getElementById("greetings");`,
+n:`Když element s tímhle id neexistuje, vrátí se null. Skript proto musí běžet až po načtení stránky.`},
+{q:`Vytvořte funkci foo. Funkce by měla brát 2 číselné argumenty a vypisovat je do konzole.`,
+c:`function foo(a, b) {
+  console.log(a, b);
+}`,
+n:`Parametr je proměnná v definici funkce (a, b). Argument je konkrétní hodnota při volání (2, 5).`},
+{q:`Zavolejte funkci foo, funkce bere 2 číselné argumenty.`,
+c:`foo(2, 5);`,
+n:`Vypíše: 2 5`},
+{q:`Zeptejte se pomocí příkazu, jestli podmínka je platná.`,
+c:`if (k) {
+  console.log("Platí");
+}`,
+n:`if bere hodnotu jako true nebo false. Falsy jsou false, 0, "", null, undefined a NaN. Všechno ostatní je truthy, i [] a {}.`},
+{q:`Zeptejte se pomocí příkazu, jestli podmínka je neplatná.`,
+c:`if (!k) {
+  console.log("Neplatí");
+}`,
+n:`Vykřičník je negace: !true je false a !false je true.`},
+{q:`Exportujte funkci ze souboru – funkci vytvořte do file.js.`,
+c:`// soubor file.js
+export function m() {
+  return 1;
+}`,
+n:`Export zpřístupní funkci ostatním souborům.`},
+{q:`Importujte funkci do jiného souboru.`,
+c:`import { m } from "./file.js";`,
+n:`Název ve složených závorkách musí odpovídat exportu. V HTML se skript načítá s type="module" a spouští se přes server (např. Live Server).`},
+{q:`Vytvořte objekt, který bude obsahovat atributy name a age (bez class, jen pomocí {}).`,
+c:`const o = {
+  name: "Jan",
+  age: 20
+};`,
+n:`Objekt je sada dvojic klíč: hodnota. Mezi vlastnostmi jsou čárky.`},
+{q:`Vypište z objektu tyto atributy do konzole.`,
+c:`console.log(o.name);
+console.log(o.age);`,
+n:`Atributy se čtou přes tečku. Jde to i takto: o["name"].`},
+{q:`Vysvětlete rozdíl mezi == a ===.`,
+c:`// == porovnává jen hodnotu (převádí datové typy)
+"5" == 5    // true
+
+// === porovnává hodnotu i datový typ, bez převodu
+"5" === 5   // false`,
+n:`Používej vždy ===. Předejdeš překvapením, třeba 0 == false je true.`},
+{q:`Vysvětlete async await.`,
+c:`// async označí funkci jako asynchronní (vrací Promise).
+// await uvnitř async funkce počká na dokončení Promise
+// a teprve pak pokračuje dál.
+async function d() {
+  const r = await fetch("https://example.com/data");
+  const j = await r.json();
+  console.log(j);
+}`,
+n:`await smí být jen uvnitř async funkce. Stránka se při čekání nezasekne, kód jen počká na výsledek.`}
+];
+
+const $=id=>document.getElementById(id),N=CARDS.length,KEY="js-zkouseni-v2";
+const DEF=[...Array(N).keys()];
+
+/*T0*/
+/* Pool správných zápisů. § = const/let/var, ¤ = let/var, … = libovolný obsah, #2 = přesně toto číslo,
+   ‹v› = libovolná hodnota. Názvy proměnných a čísla/texty se berou volně. */
+const POOL=[
+/*0*/['const a = 10','const a = "text"','const a = true','const a = null','const a = undefined','const a = […]','const a = {…}'],
+/*1*/['let a = 10','¤ a = "text"','¤ a = true','¤ a','¤ a = 10; a = 20','¤ a; a = 10','¤ a = 10; a++','¤ a = 10; a += 5'],
+/*2*/['var c = "ahoj"','var c = 10','var c = true','var c = […]','var c','window.c = "ahoj"','window.c = 10','globalThis.c = "ahoj"','globalThis.c = 10'],
+/*3*/['function f(…) { … }','§ f = function(…) { … }','§ f = function g(…) { … }'],
+/*4*/['§ g = (x) => x','§ g = (…) => { … }','§ g = (…) => …','§ g = async (…) => …'],
+/*5*/['§ s = (a, b) => a + b','§ s = (a, b) => { return a + b; }','§ s = (a, b) => (a + b)','§ s = (a, b) => b + a','§ s = (a, b) => { return b + a; }','function s(a, b) { return a + b; }','function s(a, b) { return b + a; }','§ s = function(a, b) { return a + b; }','§ s = function(a, b) { return b + a; }','§ s = (a, b) => { const r = a + b; return r; }','function s(a, b) { const r = a + b; return r; }'],
+/*6*/['§ p = [1, "a", true, false, null, undefined, { x: 1 }, [1, 2], 3.14, "z"]','§ p = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]','§ p = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]','§ p = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)','§ p = Array.of("a", 1, true, null, undefined, 2.5, "b", false, 7, "c")'],
+/*7*/['console.log($arr[#2])','console.log($arr.at(#2))','console.log($arr.slice(#2)[#0])','console.log($arr.slice(#2, #3)[#0])','§ t = $arr[#2]; console.log(t)','§ t = $arr.at(#2); console.log(t)','§ [, , t] = $arr; console.log(t)','§ { 2: t } = $arr; console.log(t)'],
+/*8*/['$arr[#0] = ‹v›','$arr.splice(#0, #1, ‹v›)','$arr.fill(‹v›, #0, #1)','$arr.shift(); $arr.unshift(‹v›)'],
+/*9*/['$arr.map((x) => { console.log(x); })','$arr.map(x => console.log(x))','$arr.map(function(x) { console.log(x); })','$arr.map((x, i) => { console.log(i, x); })','$arr.map(console.log)','$arr.map((…) => { console.log(…); … })','$arr.map((…) => console.log(…))','$arr.map(function(…) { console.log(…); … })','§ r = $arr.map((…) => { console.log(…); … })','§ r = $arr.map((…) => console.log(…))'],
+/*10*/['document.addEventListener("DOMContentLoaded", r)','window.addEventListener("DOMContentLoaded", r)','window.addEventListener("load", r)','document.addEventListener("DOMContentLoaded", (…) => …)','document.addEventListener("DOMContentLoaded", function(…) { … })','window.addEventListener("load", (…) => …)','window.addEventListener("load", function(…) { … })','window.onload = r','window.onload = (…) => …','window.onload = function(…) { … }'],
+/*11*/['§ e = document.getElementById("greetings")','§ e = document.querySelector("#greetings")','§ e = document.querySelectorAll("#greetings")[#0]','§ e = window.document.getElementById("greetings")','§ e = document.getElementById("greetings"); …','§ e = document.querySelector("#greetings"); …','document.getElementById("greetings")','document.querySelector("#greetings")','document.getElementById("greetings").…','document.querySelector("#greetings").…'],
+/*12*/['function foo(a, b) { console.log(a, b); }','function foo(a, b) { console.log(a); console.log(b); }','function foo(a, b) { console.log(b, a); }','function foo(a, b) { console.log(a + " " + b); }','function foo(a, b) { console.log(`${a} ${b}`); }','§ foo = (a, b) => { console.log(a, b); }','§ foo = (a, b) => console.log(a, b)','§ foo = (a, b) => { console.log(a); console.log(b); }','§ foo = function(a, b) { console.log(a, b); }','§ foo = (a, b) => console.log(`${a} ${b}`)','§ foo = (a, b) => { console.log(`${a} ${b}`); }','§ foo = (a, b) => console.log(a + " " + b)','§ foo = (a, b) => { console.log(a + " " + b); }'],
+/*13*/['foo(2, 5)','foo.call(null, 2, 5)','foo.call(this, 2, 5)','foo.apply(null, [2, 5])','foo(...[2, 5])'],
+/*14*/['if ($cond) { console.log("Platí"); }','if ($cond) { … }','if ($cond) …','if ($cond === true) …','if ($cond == true) …','if (Boolean($cond)) …','if (!!$cond) …','$cond ? … : …','$cond && …','switch ($cond) { case true: … }'],
+/*15*/['if (!$cond) { console.log("Neplatí"); }','if (!$cond) …','if ($cond === false) …','if ($cond == false) …','if (!Boolean($cond)) …','if ($cond !== true) …','if ($cond) { } else { … }','if ($cond) { … } else { … }','!$cond && …','$cond || …','$cond ? … : …','switch ($cond) { case false: … }'],
+/*16*/['export function $fn() { return 1; }','export function $fn(…) { … }','export const $fn = (…) => …','export const $fn = function(…) { … }','export default function m(…) { … }','export default function(…) { … }','function $fn(…) { … } export { $fn }','function m(…) { … } export default m','const $fn = (…) => … export { $fn }'],
+/*17*/['import { $fn } from "./file.js"','import { $fn } from "./file.js"; …','import m from "./file.js"','import m from "./file.js"; …','import * as f from "./file.js"','import * as f from "./file.js"; …','import { $fn as x } from "./file.js"','import("./file.js").then(…)','§ { $fn } = await import("./file.js")'],
+/*18*/['§ $obj = { name: "Jan", age: 20 }','§ $obj = { name: …, age: … }','§ $obj = { age: …, name: … }','§ $obj = { "name": …, "age": … }','§ $obj = {}; $obj.name = …; $obj.age = …','§ $obj = {}; $obj["name"] = …; $obj["age"] = …','§ $obj = new Object(); $obj.name = …; $obj.age = …'],
+/*19*/['console.log($obj.name); console.log($obj.age);','console.log($obj["name"]); console.log($obj["age"]);','console.log($obj.age); console.log($obj.name);','console.log($obj.name, $obj.age)','console.log($obj.age, $obj.name)','console.log($obj["name"], $obj["age"])','console.log($obj.name + " " + $obj.age)','console.log(`${$obj.name} ${$obj.age}`)','§ { name, age } = $obj; console.log(name, age)','§ { name, age } = $obj; console.log(name); console.log(age)'],
+null,null
+];
+const CM={7:"arr",8:"arr",9:"arr",10:"fn",13:"fn",14:"bool",15:"bool",19:"obj"};
+const ID="[A-Za-z_$][\\w$]*",VAL='(?:-?\\d+(?:\\.\\d+)?|"[^"]*"|true|false|null|undefined)';
+const CTX={
+  arr:"(?:(?:const|let|var) "+ID+"=\\[.*?\\] ?)?",
+  obj:"(?:(?:const|let|var) "+ID+"=\\{.*?\\} ?)?",
+  bool:"(?:(?:const|let|var) "+ID+'=(?:true|false|\\d+|"[^"]*") ?)?',
+  fn:"(?:(?:function "+ID+"\\([^)]*\\)\\{.*?\\}|(?:const|let|var) "+ID+"=(?:\\([^)]*\\)|"+ID+")=>.*?) ?)?"
+};
+const TXT={
+  20:[[/(^|[^=!<>])==([^=]|$)/,"operátor =="],[/===/,"operátor ==="],[/typ/,"zmínka o datovém typu"],[/prev(ad|ed|od)|konver|coerc/,"zmínka, že == převádí typy"]],
+  21:[[/async/,"klíčové slovo async"],[/await/,"klíčové slovo await"],[/promise|slib/,"zmínka o Promise"],[/pocka|ceka|pozast|dokonc/,"že await počká na dokončení"]]
+};
+const KEEP=new Set("const let var function return if else switch case console document window globalThis getElementById querySelector querySelectorAll addEventListener onload map from import export default as async await new true false null undefined foo name age Array Object Boolean at slice splice fill shift unshift call apply of then this".split(" "));
+const KS=/greetings|DOMContentLoaded|^load$|file\.js|^(name|age)$/;
+const norm=s=>s.replace(/\/\/.*$/gm,"").replace(/['`]/g,'"').replace(/;/g," ").replace(/\s+/g," ").replace(/\s*([=(){}\[\],:+<>!*\/&|?-])\s*/g,"$1").replace(/([A-Za-z_$][\w$]*)=>/g,"($1)=>").replace(/,(?=[}\]])/g,"").trim();
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");
+const SRC={6:"$arr",14:"$cond",16:"$fn",18:"$obj"};
+const DEP={7:"$arr",8:"$arr",9:"$arr",15:"$cond",17:"$fn",19:"$obj"};
+const FROM={7:6,8:6,9:6,15:14,17:16,19:18};
+const ORIG={"$arr":"p","$cond":"k","$fn":"m","$obj":"o"};
+let BOUND={};
+const TOK=/"[^"]*"|#\d+|‹v›|…|[A-Za-z_$][\w$]*|\d+(?:\.\d+)?|[\s\S]/g;
+function toRe(code,ctx,SH){
+  const g=Object.create(null),sh={};let n=0;
+  const out=norm(code).replace(TOK,t=>{
+    if(t[0]==='"'){const c=t.slice(1,-1);return /\$\{/.test(c)?'"[^"]*\\$\\{[^"]*"':KS.test(c)?esc(t):'"[^"]*"'}
+    if(t==="…")return".*";
+    if(t==="‹v›")return VAL;
+    if(t[0]==="#")return t.slice(1);
+    if(/^\d/.test(t))return"-?\\d+(?:\\.\\d+)?";
+    if(t==="§")return"(?:const|let|var)";
+    if(t==="¤")return"(?:let|var)";
+    if(t==="log")return"(?:log|info|debug)";
+    if(/^[A-Za-z_$]/.test(t)){
+      if(SH&&SH[t])return esc(SH[t]);
+      if(KEEP.has(t))return t;
+      if(t in g)return"(?:\\"+g[t]+")";
+      g[t]=++n;if(t[0]==="$")sh[t]=n;
+      return"("+ID+")";
+    }
+    return esc(t);
+  });
+  return{re:new RegExp("^"+(ctx||"")+out+"$"),sh};
+}
+function elems(s){
+  const m=s.match(/\[|Array(?:\.of)?\(/);if(!m)return[];
+  let d=0,q=false,cu="",res=[];
+  for(let k=m.index+m[0].length-1;k<s.length;k++){
+    const ch=s[k];
+    if(q){cu+=ch;if(ch==='"')q=false;continue}
+    if(ch==='"'){q=true;cu+=ch;continue}
+    if("([{".includes(ch)){d++;if(d>1)cu+=ch;continue}
+    if(")]}".includes(ch)){d--;if(d===0){if(cu)res.push(cu);return res}cu+=ch;continue}
+    if(ch===","&&d===1){res.push(cu);cu="";continue}
+    cu+=ch;
+  }
+  return res;
+}
+const rx=(i,SH)=>(POOL[i]||[]).map(v=>{try{return toRe(v,CTX[CM[i]],SH)}catch(e){return null}}).filter(Boolean);
+const CACHE={};
+function regs(i){
+  const t=DEP[i],b=t&&BOUND[t],key=i+"|"+(b||"");
+  return CACHE[key]||(CACHE[key]=rx(i,b?{[t]:b}:{}));
+}
+function nameOf(src,ans){
+  const s=norm(ans);
+  if(src===6){const m=s.match(/(?:^|[^\w$])(?:const|let|var) ([A-Za-z_$][\w$]*)=/);return m?m[1]:null}
+  for(const x of regs(src)){const m=x.re.exec(s);if(m&&x.sh[SRC[src]])return m[x.sh[SRC[src]]]}
+  return null;
+}
+function evaluate(i,raw){
+  if(TXT[i]){const s=plain(raw),list=TXT[i].map(([r,m])=>[r.test(s),m]);return{ok:list.every(x=>x[0]),list}}
+  const s=norm(raw);
+  if(i===6){const e=elems(s);return{ok:e.length===10&&new Set(e).size===10}}
+  if(regs(i).some(x=>x.re.test(s)))return{ok:true};
+  const d=DEP[i];
+  if(d&&BOUND[d]&&rx(i,{}).some(x=>x.re.test(s)))return{ok:false,hint:"Zápis je jinak správně, ale použij stejný název jako dřív: "+BOUND[d]+"."};
+  return{ok:false};
+}
+/*T1*/
+
+let S={res:{},ord:DEF.slice()};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.res&&Array.isArray(x.ord)&&x.ord.length===N&&new Set(x.ord).size===N&&x.ord.every(v=>Number.isInteger(v)&&v>=0&&v<N))S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({res:PRES,ord:S.ord}))}catch(e){}};
+function rebind(){
+  BOUND={};
+  for(const k in SRC){const f=S.res[k];if(f&&f.r==="y"){const n=nameOf(+k,f.a);if(n)BOUND[SRC[k]]=n}}
+}
+const esc2=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hl=code=>esc2(code).replace(/(\/\/.*$)|("[^"]*"|`[^`]*`)|\b(const|let|var|function|return|if|else|async|await|import|export|from|new|default)\b|\b(\d+(?:\.\d+)?)\b/gm,(m,c,s,k)=>'<i class="'+(c?"cm":s?"sg":k?"kw":"nu")+'">'+m+"</i>");
+const disp=v=>v.replace(/§/g,"const").replace(/¤/g,"let").replace(/#(\d)/g,"$1").replace(/‹v›/g,"…");
+
+const nodes=[];
+function mk(i){
+  const C=CARDS[i],T=MODE==="test",max=T||C.c.split("\n").length>=4||C.c.length>90||TXT[i]?3:2;
+  let used=0;
+  const a=document.createElement("article");
+  a.innerHTML=`<div class="top"><span class="num"></span><span class="stt"></span></div><h2></h2><p class="link" hidden></p><textarea rows="4" wrap="off" placeholder="Sem napiš odpověď…" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea><div class="row"><button class="btn pri go">Potvrdit</button><button class="btn skip">Nevím</button></div><p class="msg" role="status"></p><ul class="chk"></ul><p class="hb" hidden></p><div class="aib" hidden><button class="btn ai-go">🤖 Vysvětli mi, co je špatně</button><div class="ai-out" hidden></div><div class="ai-ask" hidden><input type="text" placeholder="Zeptej se na cokoliv k téhle otázce…" aria-label="Doplňující dotaz"><button class="btn ai-send">Poslat</button></div></div><div class="sol" hidden><pre class="code"><code></code></pre><p class="note"></p><details class="alt"><summary></summary><div></div></details><button class="btn again">Zkusit znovu</button></div><button class="btn pri nxt" hidden></button>`;
+  const q=s=>a.querySelector(s),ta=q("textarea"),msg=q(".msg");
+  q("h2").textContent=C.q;
+  q(".note").textContent=C.n;
+  const nm=t=>(DEP[i]===t&&BOUND[t])||ORIG[t];
+  function fillSol(){
+    const d=DEP[i],code=d?C.c.replace(new RegExp("\\b"+ORIG[d]+"\\b","g"),nm(d)):C.c;
+    q("pre code").innerHTML=hl(code);
+    const alts=POOL[i]?[...new Set(POOL[i].map(v=>disp(v).replace(/\$(?:arr|cond|fn|obj)\b/g,nm)))].filter(v=>norm(v)!==norm(code)):[];
+    const box=q(".alt div");box.replaceChildren();
+    q(".alt").hidden=!alts.length;
+    if(!alts.length)return;
+    q(".alt summary").textContent="Další správné zápisy ("+alts.length+")";
+    alts.forEach(v=>{const p=document.createElement("pre"),c=document.createElement("code");p.className="code mini";c.innerHTML=hl(v);p.append(c);box.append(p)});
+    const h=document.createElement("p");h.className="hint";
+    h.textContent="Místo const funguje i let nebo var. Hodnoty můžeš zvolit jiné. Trojtečka (…) znamená libovolný obsah.";
+    box.append(h);
+  }
+  const el=q(".link");
+  a.upChip=()=>{
+    const t=DEP[i];if(!t){el.hidden=true;return}
+    el.hidden=false;el.replaceChildren();
+    el.append("Navazuje na otázku „"+CARDS[FROM[i]].q.replace(/\.$/,"")+"“. ");
+    if(BOUND[t]){const b=document.createElement("b");b.textContent=BOUND[t];el.append("Používej svůj název ",b,".")}
+    else el.append("Až ji vyřešíš, budeš tady muset použít stejný název.");
+  };
+  const showList=l=>q(".chk").replaceChildren(...(l||[]).map(([ok,m])=>{const li=document.createElement("li");li.className=ok?"y":"n";li.textContent=(ok?"✓ ":"✗ ")+m;return li}));
+  function paint(){
+    const f=S.res[i];
+    a.className="card"+(f?" "+f.r:"");
+    q(".stt").textContent=f?(f.r==="y"?"✓ SPRÁVNĚ":"✗ NESPRÁVNĚ"):"POKUSY "+"●".repeat(max-used)+"○".repeat(used);
+    ta.readOnly=!!f;if(f){ta.value=f.a;if(!T)fillSol()}
+    q(".row").hidden=!!f;q(".sol").hidden=!f||T;q(".nxt").hidden=!(T&&f);q(".aib").hidden=T||!(f?f.r==="n":used>0);
+  }
+  const fin=(r,ans)=>{if(T&&r==="n"){failScreen();return}S.res[i]={r,a:ans};save();paint();upd()};
+  q(".go").onclick=()=>{
+    const raw=ta.value;
+    if(!raw.trim()){msg.textContent="Napiš nejdřív odpověď.";msg.className="msg bad";return}
+    const r=evaluate(i,raw);
+    last=raw;showList(T?[]:r.list);
+    if(r.ok){msg.textContent="";q(".hb").hidden=true;fin("y",raw);return}
+    used++;
+    if(used>=max){msg.textContent="";fin("n",raw);return}
+    const left=max-used;
+    msg.textContent="Nesprávně. "+(r.hint&&(!T||used>=2)?r.hint+" ":"")+(left===1?"Zbývá 1 pokus.":"Zbývají "+left+" pokusy.");msg.className="msg bad";
+    const hb=q(".hb");hb.hidden=T&&used<2;hb.textContent="💡 Kde je chyba: "+HINTS[i];
+    if(T&&used>=2)showList((r.list||[]).filter(x=>!x[0]));
+    paint();
+  };
+  let last="",log="🤖 ",busy=false;const hist=[];
+  const ai=q(".ai-out"),ask=q(".ai-ask"),inp=ask.querySelector("input");
+  async function run(){
+    if(busy)return;busy=true;ai.hidden=false;ai.textContent=log+"přemýšlím…";
+    try{
+      const sm=window.claude?await claude.use("sample"):null;
+      if(!sm){ai.textContent="AI funguje jen na stránce otevřené v claude.ai.";hist.pop();return}
+      const r=await sm(hist.slice(),{cache:false,onText:t=>{ai.textContent=log+t.text}});
+      hist.push({role:"assistant",content:r.text});log+=r.text;ai.textContent=log;ask.hidden=false;
+    }catch(e){ai.textContent=log+"AI se teď nepodařilo zavolat"+(e&&e.code==="rate_limited"?": moc dotazů, chvíli počkej.":".");hist.pop()}
+    finally{busy=false}
+  }
+  q(".ai-go").onclick=()=>{if(busy)return;hist.length=0;log="🤖 ";hist.push({role:"user",content:`Jsi trpělivý učitel JavaScriptu a mluvíš se začátečníkem. Odpovídej česky, tykej, srozumitelně a do podrobna, ale bez omáčky. Neformátuj markdownem (žádné hvězdičky ani mřížky), kód piš do zpětných apostrofů.
+Otázka z kvízu: ${C.q}
+Žákova odpověď:
+${last||ta.value||"(nic nenapsal)"}
+Vzorová odpověď:
+${C.c}
+Poznámka ke vzoru: ${C.n}
+Úkol: 1) Řekni, co přesně je v žákově odpovědi špatně a proč (projdi to postupně, případně řádek po řádku). 2) Ukaž, jak to opravit, a vysvětli, proč opravený zápis funguje. 3) Přidej krátký příklad nebo přirovnání, ať si to zapamatuje. Názvy proměnných si žák volí sám, takže jiný název není chyba. Pokud je odpověď funkčně správná a liší se jen zápisem, klidně to řekni.`});run()};
+  q(".ai-send").onclick=()=>{const v=inp.value.trim();if(!v||busy)return;inp.value="";hist.push({role:"user",content:v});log+="\n\n🧑 "+v+"\n\n🤖 ";run()};
+  inp.onkeydown=e=>{if(e.key==="Enter")q(".ai-send").click()};
+  const SKL=T?"Nevím (začít znovu)":"Nevím";q(".skip").textContent=SKL;let arm=0;
+  q(".skip").onclick=function(){
+    if(T){if(!arm){arm=1;this.textContent="Opravdu? Začneš od začátku";setTimeout(()=>{arm=0;this.textContent=SKL},3000);return}arm=0}
+    msg.textContent="";last=ta.value;fin("n",ta.value)};
+  const nx=q(".nxt");nx.textContent=TS.pos>=N-1?"Dokončit test":"Další otázka";
+  nx.onclick=()=>{TS.pos++;renderTest();window.scrollTo(0,0)};
+  q(".again").onclick=()=>{delete S.res[i];used=0;ta.value="";msg.textContent="";q(".hb").hidden=true;ai.hidden=true;ask.hidden=true;hist.length=0;log="🤖 ";last="";showList();save();paint();upd();ta.focus()};
+  ta.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")q(".go").click()};
+  paint();
+  return a;
+}
+function upd(){
+  rebind();
+  const v=Object.values(S.res),ok=v.filter(x=>x.r==="y").length,bad=v.length-ok;
+  $("pg").style.width=ok/N*100+"%";$("pb").style.width=bad/N*100+"%";
+  $("stat").textContent=MODE==="test"?"Otázka "+Math.min(TS.pos+1,N)+" z "+N+" · 3 pokusy na otázku":"✓ "+ok+" správně · ✗ "+bad+" špatně · "+(N-ok-bad)+" zbývá";
+  nodes.forEach(n=>n.upChip&&n.upChip());
+}
+function place(){S.ord.forEach((i,k)=>{nodes[i].querySelector(".num").textContent=k+1;$("list").appendChild(nodes[i])})}
+function build(){rebind();$("list").replaceChildren();CARDS.forEach((_,i)=>nodes[i]=mk(i));place();upd()}
+
+const rnd=n=>{
+  if(!(window.crypto&&crypto.getRandomValues))return Math.floor(Math.random()*n);
+  const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;
+  do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);
+  return x%n;
+};
+$("shuffle").onclick=()=>{
+  let o;
+  do{o=DEF.slice();for(let k=N-1;k>0;k--){const j=rnd(k+1);[o[k],o[j]]=[o[j],o[k]]}}while(o.every((v,k)=>v===S.ord[k]));
+  S.ord=o;save();place();$("list").scrollIntoView({behavior:"smooth"});
+};
+$("order").onclick=()=>{S.ord=DEF.slice();save();place()};
+let armed=0;
+$("reset").onclick=function(){
+  if(!armed){armed=1;this.textContent="Opravdu smazat?";setTimeout(()=>{armed=0;this.textContent="Smazat pokrok"},3000)}
+  else{armed=0;this.textContent="Smazat pokrok";PRES=S.res={};save();build()}
+};
+const HINTS=["Hledáš klíčové slovo pro hodnotu, kterou nejde znovu přiřadit. Proměnná musí dostat i hodnotu.", "Potřebuješ klíčové slovo pro proměnnou, kterou lze přepsat. Dej jí hodnotu a pak ji změň.", "Je to starý způsob deklarace proměnné. Není to ani const, ani let.", "Použij slovo function, název, závorky s parametrem a složené závorky s return.", "Šipková funkce: proměnná, rovná se, závorky s parametrem, šipka a tělo funkce.", "Dva parametry v závorkách a výsledek jejich součtu. Ověř, že funkce výsledek vrací.", "Pole se zapisuje do hranatých závorek. Spočítej prvky: musí jich být přesně 10 a každý jiný.", "První prvek má index 0. Který index má třetí? A nezapomeň výpis do konzole.", "Sáhni na prvek přes index v hranatých závorkách a přiřaď mu novou hodnotu. První má index 0.", "Metoda map() se volá na poli a dostane funkci, která vypíše prvek do konzole.", "Funkci předáváš jako argument události načtení stránky. Za jejím názvem nesmí být závorky.", "Element hledáš podle id přes document. Zkontroluj přesný název id v uvozovkách.", "Funkce se jmenuje foo, má dva parametry a v těle oba vypisuje do konzole.", "Volání funkce: název, závorky a dvě čísla oddělená čárkou.", "Příkaz if, v závorkách podmínka, ve složených závorkách výpis do konzole.", "Použij if a podmínku negují. Který znak obrací pravdu v nepravdu?", "Před funkci patří klíčové slovo, kterým ji zpřístupníš jiným souborům.", "import, ve složených závorkách název exportované funkce, pak from a cesta k souboru začínající ./", "Objekt tvoří složené závorky a dvojice klíč: hodnota oddělené čárkou. Klíče jsou name a age.", "K vlastnostem objektu se dostaneš tečkou za názvem objektu. Vypiš obě do konzole.", "Vysvětli oba operátory, zmiň datové typy a to, že == převádí typ.", "Zmiň async, await, Promise a to, že await počká na dokončení."];
+const SUBT="Test: na každou otázku máš 3 pokusy a bez ní nejdeš dál. Odpovědi se neukazují, nápověda přijde po druhé chybě. Když to nevyjde, začínáš znovu. Otázky jdou po sobě, protože na sebe navazují.";
+const SUBP="Procvičování: otázky děláš v libovolném pořadí a můžeš je přeskakovat. Po chybě uvidíš, kde je problém, a AI ti ho vysvětlí. Názvy, které si zvolíš (pole, funkce, objekt), pak používej i v navazujících otázkách.";
+let MODE="menu",PRES=S.res;const TS={pos:0};
+function panel(t,p,bs){
+  const d=document.createElement("article");d.className="card pnl";
+  const h=document.createElement("h2");h.textContent=t;const x=document.createElement("p");x.textContent=p;d.append(h,x);
+  bs.forEach(([l,f,pr])=>{const b=document.createElement("button");b.className="btn"+(pr?" pri":"");b.textContent=l;b.onclick=f;d.append(b)});
+  return d;
+}
+function failScreen(){
+  $("list").replaceChildren(panel("✗ Test končí u otázky "+(TS.pos+1)+" z "+N,"Na třetí pokus to nevyšlo, nebo jsi napsal „nevím“. V testu se správné odpovědi neukazují a začíná se znovu od první otázky. V procvičování uvidíš řešení a AI ti vysvětlí, kde je chyba.",[["Začít test znovu",()=>setMode("test"),1],["Jít procvičovat",()=>setMode("practice")],["Zpět do menu",()=>setMode("menu")]]));
+  $("stat").textContent="Test neprošel · konec u otázky "+(TS.pos+1)+" z "+N;window.scrollTo(0,0);
+}
+function renderTest(){
+  nodes.length=0;rebind();const l=$("list");l.replaceChildren();
+  if(TS.pos>=N){l.append(panel("🏆 Test máš za sebou","Všech "+N+" otázek jsi zvládl, každou do tří pokusů.",[["Zkusit test znovu",()=>setMode("test"),1],["Zpět do menu",()=>setMode("menu")]]));upd();return}
+  const i=DEF[TS.pos];nodes[i]=mk(i);nodes[i].querySelector(".num").textContent=TS.pos+1;l.append(nodes[i]);upd();
+}
+function setMode(m){
+  MODE=m;const menu=m==="menu";
+  $("menu").hidden=!menu;$("hero").hidden=menu;$("list").hidden=menu;
+  document.querySelectorAll(".pr").forEach(b=>b.hidden=m!=="practice");
+  $("sub").textContent=m==="test"?SUBT:SUBP;
+  window.scrollTo(0,0);
+  if(menu)return;
+  if(m==="test"){S.res={};TS.pos=0;renderTest()}else{S.res=PRES;build()}
+}
+$("mTest").onclick=()=>setMode("test");$("mPrac").onclick=()=>setMode("practice");$("home").onclick=()=>setMode("menu");
+setMode("menu");
+</script>
+</body>
+</html>
